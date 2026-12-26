@@ -1,7 +1,7 @@
 <!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9ee">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-q0NdEFR5OLiwTqtISe2G/+nQgnSeKYHfcZb75b/ipbg='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-qidIGzLYUakMLx9hQiWoB1W4PQr/pzyp5YMLwaLbeCg='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
 <title>Testy gier na Androida · szczuchniaczynka</title>
 <meta name="description" content="Poznaj 30 gier na Androida i zgłoś chęć udziału w testach Google Play.">
@@ -85,6 +85,12 @@ dialog::backdrop{background:#17112fc4}
 .dialog-head small{color:var(--violet);font-weight:1000}
 .close{margin-left:auto;background:#ede9e0;display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:50%}
 .how{margin:18px 0}
+.hero-actions{display:flex;align-items:center;gap:12px 21px;flex-wrap:wrap}
+.preview-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:1000;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.preview-link svg{width:17px;height:17px;fill:currentColor}
+.welcome .preview-link{color:#fff7d6}
+dialog .preview-link{color:var(--violet);margin:0 0 10px}
+@media(max-width:660px){.hero-actions{justify-content:center;flex-direction:column;gap:8px}}
 .conditions{background:#eae5ff;border-radius:18px;padding:16px}
 .conditions h3{font-size:22px}
 .conditions p{font-size:15px;margin-top:8px}
@@ -160,6 +166,7 @@ dialog{padding:16px;border-radius:22px;font-size:15px}.dialog-head{gap:10px}.dia
     dialog.innerHTML='<header class="dialog-head">'+img(g)+'<div><small>'+safe(tr(labels[g.group]))+'</small><h2 id="modal-title">'+safe(g.title)+'</h2></div>'+
       '<button class="close" autofocus aria-label="'+t('Zamknij','Close')+'">'+icon('close')+'</button></header>'+
       '<p class="how">'+safe(tr(g.how))+'</p>'+
+      (g.id==='honey'?'<a class="preview-link" href="../honey-preview/?lang='+t('pl','en')+'">'+icon('play')+t('Zagraj w 3 plansze w przeglądarce','Play 3 boards in your browser')+'</a>':'')+
       (g.apk?'<aside><a class="download" href="https://github.com/szczuchniaczynka/puffin-pocket/releases/download/android-beta-1/'+g.id+'.apk">'+icon('save')+t('Pobierz bezpłatny APK','Download free APK')+'</a><p>'+t('Instalacja APK poza Google Play nie zapisuje Cię do testu.', 'Installing an APK outside Google Play does not enroll you in the test.')+'</p>'+
       '<details><summary>'+t('Zgłoś błąd gry','Report a bug')+'</summary><p>'+t('Zgłoszenie na GitHubie będzie publiczne. Pomiń swoje dane osobowe i informacje o płatnościach. Sprawy prywatne kieruj na adres e-mail poniżej.','GitHub issues are public. Leave out personal and payment information. For private matters use the email below.')+'</p><a class="report" rel="noreferrer" target="_blank" href="'+safe(report)+'">'+t('Otwórz formularz na GitHubie','Open form on GitHub')+'</a></details></aside>':'')+
       '<section class="conditions"><h3>'+t('Test przez Google Play','Testing on Google Play')+'</h3>'+
@@ -211,7 +218,8 @@ dialog{padding:16px;border-radius:22px;font-size:15px}.dialog-head{gap:10px}.dia
       '<h1>'+t('Którą grę<br><em>przetestujesz?</em>','Which game<br><em>will you test?</em>')+'</h1>'+
       '<p>'+t('Masz co najmniej 18 lat i telefon z Androidem? Wybierz grę i zgłoś się do testów na minimum 14 dni. Chcemy poznać Twoje uwagi.',
       'Are you 18 or older with an Android phone? Pick a game and volunteer to test it for at least 14 days. We’d love your feedback.')+'</p>'+
-      '<a class="primary" href="#games">'+t('Wybierz grę','Choose a game')+icon('down')+'</a>'+
+      '<div class="hero-actions"><a class="primary" href="#games">'+t('Wybierz grę','Choose a game')+icon('down')+'</a>'+
+      '<a class="preview-link" href="../honey-preview/?lang='+t('pl','en')+'">'+icon('play')+t('Zagraj w Honey Trail','Play Honey Trail')+'</a></div>'+
       '</div><div class="covers" aria-hidden="true">'+art+icon('spark')+icon('spark')+icon('spark')+'</div></section>'+
       '<section id="games"><div class="heading"><h2>'+t('Gry do testowania','Games to test')+'<span id="total" aria-live="polite"></span></h2>'+
       '<label class="query">'+icon('search')+'<input type="search" maxlength="70" value="'+safe(query)+'" aria-label="'+t('Szukaj po tytule','Search by title')+'" placeholder="'+t('Szukaj po tytule','Search by title')+'"></label></div>'+

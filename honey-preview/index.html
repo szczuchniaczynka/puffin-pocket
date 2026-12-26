@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff5ce">
+  <meta name="description" content="Pomóż pszczole znaleźć drogę do ula. Trzy ogrody Honey Trail prosto w przeglądarce.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <title>Honey Trail · 3 ogrody</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="honey.css">
+  <script src="play.js" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ask" viewBox="0 0 24 24"><path d="M6.7 8.3a5.3 5.3 0 1 1 8.2 4.3C13.4 13.6 12 14 12 16M12 20v.2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="envelope" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM4 6l8 7 8-7"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4.6 10a8 8 0 1 1 1.6 7M4 4v7h7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="#ffc632" d="m12 2 3.2 6.4 7 1-5.1 5 .9 7-6-3.4-6.1 3.4 1-7-5-5 7-1z"/></symbol>
+  <symbol id="flower" viewBox="0 0 80 80"><g fill="#fffdf3" stroke="#1b2b40" stroke-width="2.4"><ellipse cx="40" cy="21" rx="11" ry="18"/><ellipse cx="40" cy="21" rx="11" ry="18" transform="rotate(60 40 40)"/><ellipse cx="40" cy="21" rx="11" ry="18" transform="rotate(120 40 40)"/><ellipse cx="40" cy="21" rx="11" ry="18" transform="rotate(180 40 40)"/><ellipse cx="40" cy="21" rx="11" ry="18" transform="rotate(240 40 40)"/><ellipse cx="40" cy="21" rx="11" ry="18" transform="rotate(300 40 40)"/><circle cx="40" cy="40" r="15" fill="#ffb828"/></g><ellipse cx="36" cy="34" rx="6" ry="3" fill="#ffe891"/></symbol>
+</svg>
+<div class="meadow" aria-hidden="true">
+  <svg class="flight" viewBox="0 0 380 175"><path d="M-15 80C55 170 190 120 152 58S20 137 180 147C267 153 261 39 350 46" fill="none" stroke="#bd894b" stroke-width="3.5" stroke-dasharray="6 12" stroke-linecap="round"/></svg>
+  <svg class="daisy a"><use href="#flower"/></svg><svg class="daisy b"><use href="#flower"/></svg>
+  <svg class="daisy c"><use href="#flower"/></svg><svg class="daisy d"><use href="#flower"/></svg>
+</div>
+<main>
+  <header>
+    <img src="icon.png" alt="" width="50" height="50">
+    <h1>Honey Trail</h1>
+    <div class="tools">
+      <span class="score" role="status"><svg><use href="#star"/></svg><strong id="points">0</strong><small> / 300</small></span>
+      <button id="help" class="square" type="button" aria-label="Jak grać"><svg><use href="#ask"/></svg></button>
+      <button id="language" class="square" type="button" aria-label="English">EN</button>
+    </div>
+  </header>
+  <section class="intro">
+    <div class="hero"><img src="hero.webp" alt="" width="1024" height="500"></div>
+    <h2 data-copy="headline">Droga do ula</h2>
+    <p data-copy="goal">Połącz sąsiednie kwiaty. Odwiedź każdy dokładnie raz i zakończ lot w ulu.</p>
+    <p class="tip" data-copy="tip">Stukaj w kwiaty lub poprowadź pszczołę palcem. Możesz cofać ruchy bez utraty punktów.</p>
+    <div class="trail" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span id="gardens" role="status"></span>
+  </section>
+  <section class="board">
+    <canvas width="720" height="1000" tabindex="0" aria-label="Honey Trail"></canvas>
+    <button id="result" type="button" class="button" hidden><span data-copy="result">Pokaż wynik</span><svg><use href="#arrow"/></svg></button>
+  </section>
+  <footer>
+    <a class="quiet" href="https://szczuchniaczynka.github.io/puffin-pocket/android/#honey" target="_blank" rel="noopener noreferrer">
+      <svg><use href="#phone"/></svg><span data-copy="android">Testy na Androidzie</span>
+    </a>
+    <button class="quiet" id="feedback" type="button"><svg><use href="#envelope"/></svg><span data-copy="feedback">Podziel się opinią</span></button>
+  </footer>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading">
+  <div class="sheet">
+    <button type="button" id="close" class="square" aria-label="Zamknij"><svg><use href="#cross"/></svg></button>
+    <img class="end-art" src="hero.webp" alt="" width="1024" height="500">
+    <h2 id="modalHeading"></h2>
+    <section id="instructions" hidden>
+      <p data-copy="helpA"></p><p data-copy="helpB"></p>
+      <details><summary data-copy="keysTitle"></summary><p data-copy="keys"></p></details>
+      <button type="button" class="button" id="resume"><span data-copy="back"></span><svg><use href="#arrow"/></svg></button>
+    </section>
+    <section id="complete" hidden>
+      <div class="award"><svg><use href="#star"/></svg><b id="total"></b> / 300</div>
+      <p data-copy="joinText"></p>
+      <a class="button" id="join" href="https://szczuchniaczynka.github.io/puffin-pocket/android/#honey" target="_blank" rel="noopener noreferrer"><svg><use href="#phone"/></svg><span data-copy="join"></span></a>
+      <button type="button" class="button secondary" id="replay"><svg><use href="#again"/></svg><span data-copy="replay"></span></button>
+      <button type="button" class="quiet" id="share"><svg><use href="#envelope"/></svg><span data-copy="feedback"></span></button>
+    </section>
+    <section id="opinion" hidden>
+      <p data-copy="opinionText"></p>
+      <fieldset><legend data-copy="difficulty"></legend>
+        <label><input type="radio" name="pace" value="easy"><span data-copy="easy"></span></label>
+        <label><input type="radio" name="pace" value="right"><span data-copy="right"></span></label>
+        <label><input type="radio" name="pace" value="hard"><span data-copy="hard"></span></label>
+      </fieldset>
+      <label for="comment" data-copy="comment"></label>
+      <textarea id="comment" maxlength="600" rows="3"></textarea>
+      <small data-copy="mailNote"></small>
+      <a id="mail" class="button"><svg><use href="#envelope"/></svg><span data-copy="email"></span></a>
+      <a class="privacy" href="https://szczuchniaczynka.github.io/puffin-pocket/privacy.html" target="_blank" rel="noopener noreferrer" data-copy="privacy"></a>
+      <button type="button" id="return" class="quiet"><span data-copy="back"></span></button>
+    </section>
+  </div>
+</dialog>
+<noscript>Włącz JavaScript, aby zagrać w Honey Trail. Enable JavaScript to play Honey Trail.</noscript>
+</body>
+</html>
