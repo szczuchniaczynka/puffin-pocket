@@ -1,8 +1,8 @@
-# Puffin Pocket Demo 1.1.0
+# Puffin Pocket Demo 1.1.1
 
 [30 separate Android games · Volunteer for playtesting / 30 osobnych gier na Androida · Nabór do testów](https://szczuchniaczynka.github.io/puffin-pocket/android/)
 
-[Play in your browser](https://szczuchniaczynka.github.io/puffin-pocket/) · [Android APK](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.0) · [Privacy / Prywatność](https://szczuchniaczynka.github.io/puffin-pocket/privacy.html)
+[Play in your browser](https://szczuchniaczynka.github.io/puffin-pocket/) · [Android APK](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.1) · [Privacy / Prywatność](https://szczuchniaczynka.github.io/puffin-pocket/privacy.html)
 
 Try six of the 30 Puffin Pocket games. Take on the daily challenge or pick a game below. The Android demo works offline after installation. No ads, in-app purchases or game account. High scores stay on your device.
 
@@ -17,7 +17,7 @@ Try six of the 30 Puffin Pocket games. Take on the daily challenge or pick a gam
 
 ## Zagraj po polsku
 
-[Zagraj w przeglądarce](https://szczuchniaczynka.github.io/puffin-pocket/) lub [pobierz demo na Androida](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.0). Język możesz zmienić w ustawieniach. W demie znajdziesz 6 z 30 gier, wyzwanie dnia i rekordy zapisywane lokalnie. Po instalacji na Androidzie zagrasz bez internetu, reklam i dodatkowych zakupów. Gra nie wymaga konta.
+[Zagraj w przeglądarce](https://szczuchniaczynka.github.io/puffin-pocket/) lub [pobierz demo na Androida](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.1). Język możesz zmienić w ustawieniach. W demie znajdziesz 6 z 30 gier, wyzwanie dnia i rekordy zapisywane lokalnie. Po instalacji na Androidzie zagrasz bez internetu, reklam i dodatkowych zakupów. Gra nie wymaga konta.
 
 | Gra | Sterowanie |
 | --- | --- |
