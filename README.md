@@ -1,5 +1,7 @@
 # Puffin Pocket Demo 1.1.1
 
+[Latarnia · Trzeci głos — trening w przeglądarce i nabór do testów gry na PC](https://szczuchniaczynka.github.io/puffin-pocket/latarnia/)
+
 [30 separate Android games · Volunteer for playtesting / 30 osobnych gier na Androida · Nabór do testów](https://szczuchniaczynka.github.io/puffin-pocket/android/)
 
 [Play in your browser](https://szczuchniaczynka.github.io/puffin-pocket/) · [Android APK](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.1) · [Privacy / Prywatność](https://szczuchniaczynka.github.io/puffin-pocket/privacy.html)

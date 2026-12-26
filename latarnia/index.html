@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latarnia · Trzeci głos — dziennik Idy</title>
+<meta name="description" content="Wypróbuj rezonatory w przeglądarce. Oryginalna gra przygodowa o dwóch siostrach i sygnale spod słonego jeziora.">
+<style>
+*{box-sizing:border-box}html{background:#07171d;color:#faf1d8;scroll-behavior:smooth;--gold:#ffbe69;--mint:#9ae2d9;--line:#bdede532}body{margin:0;font:17px/1.6 "Segoe UI",sans-serif}button,a{color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:6px}header,.spread,footer{margin:auto;max-width:1450px;padding-inline:6vw}
+.hero{isolation:isolate;position:relative;background:#06131a;min-height:clamp(620px,56vw,95vh);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero:before,.hero:after{position:absolute;content:"";inset:0;z-index:-1}.hero:before{background:url(Ida.png) 62% 40%/cover}.hero:after{background:linear-gradient(90deg,rgba(2,14,20,.73),rgba(4,17,24,.23) 44%,transparent 65%),linear-gradient(0deg,#07171d,transparent 16%)}
+header{width:100%;padding-block:52px 72px}
+.tag,small,dt,footer{font:12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.18em;color:var(--mint)}.tag{display:flex;align-items:center;gap:12px}.tag:before{content:"";width:6px;height:6px;background:var(--mint);transform:rotate(45deg);box-shadow:0 0 11px #8bf7ed}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(56px,6.6vw,112px)/1.1 Georgia,serif;letter-spacing:.044em;margin-top:30px;width:max-content;text-shadow:0 2px 24px #13222c}
+h1 span{display:flex;align-items:center;gap:14px;color:var(--gold);font:500 .237em/1.4 "Segoe UI";letter-spacing:.45em;justify-content:center;margin-top:12px}
+h1 span:before,h1 span:after{content:"";height:1px;background:#ffc165ab;flex:1}
+.intro{font:italic clamp(18px,1.6vw,26px)/1.5 Georgia,serif;margin:35px 0 32px;width:min(36vw,490px)}
+.cta{display:inline-flex;align-items:center;gap:19px;border:1px solid #ffc783;background:#ffbc64;color:#151c21;padding:13px 22px;font-weight:650;font-size:16px;text-decoration:none}.cta:hover{background:#ffe5bd}.cta svg{width:20px;height:20px}
+.secondary{display:inline-block;margin-left:20px;color:#ffdfb6;font-size:15px;text-underline-offset:5px}
+.spread{padding-block:54px 60px;display:grid;grid-template-columns:1fr 1fr;gap:7vw}section{border-top:1px solid var(--line);padding-top:27px}
+h2{font:normal clamp(32px,3vw,52px)/1.17 Georgia,serif;margin:12px 0 22px}
+p,dd{color:#c1d2d3}header p{color:#fff7e2}
+.control{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 12px}.tone{background:#0d252c;border:1px solid #38616a;padding:14px 0 12px;font:28px Georgia,serif;color:#bae6de;transition:background .12s}
+.tone:before{content:"";width:17px;height:31px;display:block;margin:0 auto 8px;clip-path:polygon(48% 0,100% 20%,85% 85%,45% 100%,8% 79%,0 20%);background:linear-gradient(110deg,#568483 35%,#8bcfbc 36% 58%,#205057 60%)}
+.tone.lit,.tone:not(:disabled):hover{background:#225459;border-color:#94f9eb;box-shadow:inset 0 0 20px #69e9c631}.tone.lit:before{background:#fff2b0}.tone.lit{color:#ffdc94}.tone:disabled{cursor:default}
+fieldset{border:0;padding:0;margin:0;min-width:0}.row{display:flex;align-items:center;gap:18px;margin:18px 0}.row button{color:var(--gold);border-bottom:1px solid #ffbc645e}.row button:disabled{color:#a7bdbc}.row button:last-child{font-size:14px;margin-left:auto}
+#report{font-size:16px;color:var(--mint);min-height:3.3em}dl{margin-block:0}.keyrow{border-bottom:1px solid var(--line);display:grid;align-items:baseline;grid-template-columns:40% auto;gap:12px;padding:8px 0}dt{font-size:13px;color:var(--gold);letter-spacing:.08em}dd{margin:0;font-size:16px}details{margin-top:22px}summary{cursor:pointer;color:var(--gold)}details p{font-size:15px;margin-top:10px}
+footer{padding-bottom:35px;opacity:.76;letter-spacing:.07em;color:#adc2c0}
+@media(max-width:860px){.hero{min-height:0}.hero:before{background-size:cover;background-position:80% 42%;bottom:auto;height:68vw}.hero:after{background:linear-gradient(transparent 27vw,#07171d 68vw)}header{padding-block:51vw 36px}.intro{width:min(500px,100%);margin:22px 0}h1{font-size:clamp(43px,11vw,74px);margin-top:17px}.tag{font-size:10px}.spread{grid-template-columns:1fr;gap:33px;padding-block:0 35px}.cta{font-size:15px;padding:11px 15px;gap:10px}.secondary{margin-left:11px;font-size:14px}.keyrow{grid-template-columns:36% auto}.row{gap:12px;flex-wrap:wrap}}
+@media(max-width:375px){.secondary{display:block;width:max-content;margin:17px 0 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tone{transition:none}}
+</style>
+<main><div class="hero"><header><div class="tag">Dziennik kartografki &nbsp; / &nbsp; 1000 m pod ziemią</div>
+<h1>LATARNIA<span>TRZECI GŁOS</span></h1>
+<p class="intro">Od trzech dni nikt nie słyszał Miry. Dziś zasypany szyb nadał nasz sekretny kod. Odpowiedziałam. Po chwili odezwał się ktoś trzeci.</p>
+<a class="cta" href="#proba">Wypróbuj rezonatory <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+<a class="secondary" href="#klawisze">Jak grać na PC</a></header></div>
+<div class="spread">
+<section id="proba"><small>01 &nbsp; / &nbsp; Próba przed zejściem</small><h2>Echo w soli</h2>
+<p>Odtwórz sygnał, zapamiętaj rozbłyski, potem dotknij kryształów w tej samej kolejności. Możesz też użyć liter A, B i C. Dźwięk jest opcjonalny.</p>
+<fieldset disabled class="control" aria-label="Kryształy"><button class="tone">A</button><button class="tone">B</button><button class="tone">C</button></fieldset>
+<div class="row"><button id="play">▷ Odtwórz sygnał</button><button id="mute" aria-pressed="false">Wycisz dźwięk</button></div><p id="report" role="status">Próba nie zmieni zapisu gry.</p>
+<details><summary>Pierwsze kroki w jaskini</summary><p>Każda litera oznacza inny rezonator. Podejdź do właściwego kryształu, aż zobaczysz podpowiedź działania. Naciśnij E i rusz do kolejnego. Pomyłka zeruje sekwencję. Sygnał możesz odsłuchać ponownie klawiszem Q.</p><p>Kiedy brama się otworzy, przejdź przez jej środek. Reguła zmienia się w każdej komorze. W dzienniku znajdziesz wskazówkę do aktualnej zagadki.</p></details>
+</section>
+<section id="klawisze"><small>02 &nbsp; / &nbsp; Windows · Unreal Engine 5.6</small><h2>Sterowanie</h2>
+<dl>
+<div class="keyrow"><dt>Enter</dt><dd>Zacznij lub wznów wyprawę</dd></div>
+<div class="keyrow"><dt>W A S D · Shift</dt><dd>Idź lub biegnij</dd></div>
+<div class="keyrow"><dt>Mysz · Strzałki</dt><dd>Rozejrzyj się</dd></div>
+<div class="keyrow"><dt>E · Lewy przycisk</dt><dd>Użyj rezonatora lub nadajnika</dd></div>
+<div class="keyrow"><dt>Q · F</dt><dd>Powtórz sygnał · Przełącz latarkę</dd></div>
+<div class="keyrow"><dt>Tab · M</dt><dd>Otwórz dziennik · Wycisz grę</dd></div>
+<div class="keyrow"><dt>R</dt><dd>Ponów komorę lub zacznij od nowa na ekranie tytułowym</dd></div>
+</dl>
+<details><summary>Uruchamianie i zapis</summary><p>Rozpakuj cały pakiet gry na Windows. Uruchom Latarnia.exe z katalogu gry. Ta instrukcja z treningiem działa samodzielnie w przeglądarce. Nie wymaga instalacji silnika.</p><p>Enter na ekranie tytułowym wznawia grę od ostatniej zapisanej komory. W razie problemu z zapisem gra wyświetli ostrzeżenie.</p></details>
+</section></div></main>
+<footer>Latarnia · Trzeci głos &nbsp; / &nbsp; Instrukcja prototypu &nbsp; / &nbsp; Ilustracja koncepcyjna &nbsp; / &nbsp; Trzy komory · Dwa zakończenia
+<p style="font:15px/1.6 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none;margin-top:16px">To trening w przeglądarce. Pełna wersja na PC jest w przygotowaniu. Jeśli masz co najmniej 18 lat, możesz <a href="mailto:szczuchniaczynka@gmail.com?subject=Latarnia%20-%20test%20PC">zgłosić się do testów PC</a>. Zgłoszenie jest dobrowolne. Adres e-mail wykorzystamy do organizacji testu i kontaktu w sprawie usterek. <a href="https://szczuchniaczynka.github.io/puffin-pocket/privacy.html">Prywatność i rezygnacja</a></p></footer>
+<audio id="bed" src="Cavern.wav" loop preload="none"></audio><audio id="chime" src="Crystal.wav" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),buttons=Array.from(document.querySelectorAll('.tone')),start=$('#play'),muter=$('#mute'),out=$('#report'),keys=$('fieldset'),amb=$('#bed'),note=$('#chime');
+let muted=false,seq=[],next=0,timer,flash;
+amb.volume=.48;note.preservesPitch=false;
+function silence(){amb.pause();note.pause()}
+function clear(){clearTimeout(flash);buttons.forEach(b=>b.classList.remove('lit'))}
+function light(i){clear();buttons[i].classList.add('lit');flash=setTimeout(clear,480);
+ if(!muted){note.currentTime=0;note.playbackRate=[.82,1,1.24][i];note.play().catch(()=>{})}}
+let replay=false;
+start.onclick=()=>{
+ if(start.disabled)return;
+ if(!replay){
+  const pool=['012','102','120','201','210'].filter(s=>s!==seq.join(''));
+  seq=Array.from(pool[Math.floor(Math.random()*pool.length)],Number);replay=true;
+ }
+ next=0;keys.disabled=true;start.disabled=true;start.textContent='Słuchaj i patrz';let j=0;
+ if(!muted)amb.play().catch(()=>{});
+ function pulse(){
+ if(j<seq.length){let i=seq[j++];light(i);out.textContent='Sygnał '+j+' z 3 · '+buttons[i].textContent;timer=setTimeout(pulse,850)}
+ else{start.disabled=false;start.textContent='▷ Powtórz sygnał';out.textContent='Twoja kolej. Wybierz trzy kryształy.';keys.disabled=false}}
+ pulse();
+};
+buttons.forEach((b,i)=>b.onclick=()=>{if(keys.disabled)return;light(i);if(seq[next]!==i){next=0;out.textContent='Fałszywy ton. Zacznij sekwencję jeszcze raz.';return}
+ if(++next===3){keys.disabled=true;out.textContent='Sygnał przyjęty. Możesz ruszać na poszukiwania Miry.';start.textContent='▷ Nowa próba';replay=false;amb.pause()}else out.textContent='Zgodne tony · '+next+' / 3'});
+muter.onclick=()=>{muted=!muted;muter.textContent=muted?'Włącz dźwięk':'Wycisz dźwięk';muter.setAttribute('aria-pressed',String(muted));if(muted)silence();else if(!keys.disabled||start.disabled)amb.play().catch(()=>{})};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let i='abc'.indexOf(e.key.toLowerCase());if(i>=0&&!keys.disabled)buttons[i].click()});
+function leave(){silence();if(keys.disabled&&!start.disabled)return;clearTimeout(timer);clear();keys.disabled=true;start.disabled=false;start.textContent='▷ Powtórz sygnał';out.textContent='Próba wstrzymana. Odtwórz sygnał ponownie.'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});window.addEventListener('pagehide',leave);
+</script>
+</html>
+
