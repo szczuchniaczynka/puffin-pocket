@@ -1,5 +1,7 @@
 # Puffin Pocket Demo 1.1.0
 
+[30 separate Android games · Volunteer for playtesting / 30 osobnych gier na Androida · Nabór do testów](https://szczuchniaczynka.github.io/puffin-pocket/android/)
+
 [Play in your browser](https://szczuchniaczynka.github.io/puffin-pocket/) · [Android APK](https://github.com/szczuchniaczynka/puffin-pocket/releases/tag/demo-v1.1.0) · [Privacy / Prywatność](https://szczuchniaczynka.github.io/puffin-pocket/privacy.html)
 
 Try six of the 30 Puffin Pocket games. Take on the daily challenge or pick a game below. The Android demo works offline after installation. No ads, in-app purchases or game account. High scores stay on your device.
