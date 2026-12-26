@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
   <title>Honey Trail · 3 ogrody</title>
   <link rel="icon" type="image/png" href="icon.png">
-  <link rel="stylesheet" href="honey.css">
-  <script src="play.js" defer></script>
+  <link rel="stylesheet" href="honey.css?v=2">
+  <script src="play.js?v=2" defer></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,9 +50,9 @@
     <button id="result" type="button" class="button" hidden><span data-copy="result">Pokaż wynik</span><svg><use href="#arrow"/></svg></button>
   </section>
   <footer>
-    <a class="quiet" href="https://szczuchniaczynka.github.io/puffin-pocket/android/#honey" target="_blank" rel="noopener noreferrer">
+    <button class="quiet" type="button" id="enrol">
       <svg><use href="#phone"/></svg><span data-copy="android">Testy na Androidzie</span>
-    </a>
+    </button>
     <button class="quiet" id="feedback" type="button"><svg><use href="#envelope"/></svg><span data-copy="feedback">Podziel się opinią</span></button>
   </footer>
 </main>
@@ -68,8 +68,15 @@
     </section>
     <section id="complete" hidden>
       <div class="award"><svg><use href="#star"/></svg><b id="total"></b> / 300</div>
+    </section>
+    <section id="signup" hidden>
       <p data-copy="joinText"></p>
-      <a class="button" id="join" href="https://szczuchniaczynka.github.io/puffin-pocket/android/#honey" target="_blank" rel="noopener noreferrer"><svg><use href="#phone"/></svg><span data-copy="join"></span></a>
+      <a class="button" id="group" href="https://groups.google.com/g/honey-trail-android" target="_blank" rel="noopener noreferrer"><svg><use href="#arrow"/></svg><span data-copy="group"></span></a>
+      <p data-copy="nextStep"></p>
+      <p data-copy="terms"></p>
+      <a class="quiet" id="join" href="https://szczuchniaczynka.github.io/puffin-pocket/android/#honey" target="_blank" rel="noopener noreferrer"><svg><use href="#envelope"/></svg><span data-copy="join"></span></a>
+    </section>
+    <section id="playAgain" hidden>
       <button type="button" class="button secondary" id="replay"><svg><use href="#again"/></svg><span data-copy="replay"></span></button>
       <button type="button" class="quiet" id="share"><svg><use href="#envelope"/></svg><span data-copy="feedback"></span></button>
     </section>

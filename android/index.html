@@ -1,7 +1,7 @@
 <!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9ee">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-qidIGzLYUakMLx9hQiWoB1W4PQr/pzyp5YMLwaLbeCg='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-ymH4mOFwL2Hej8hFk/8cvTmDNK5+lAYc9TNf4bPqFEw='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
 <title>Testy gier na Androida · szczuchniaczynka</title>
 <meta name="description" content="Poznaj 30 gier na Androida i zgłoś chęć udziału w testach Google Play.">
@@ -96,6 +96,10 @@ dialog .preview-link{color:var(--violet);margin:0 0 10px}
 .conditions p{font-size:15px;margin-top:8px}
 .privacy-note{color:var(--soft);margin:14px 0;font-size:14px}
 .request{width:100%;gap:10px}
+.join-group{width:100%;margin:14px 0 17px;padding-inline:8px;gap:8px}
+.alt-request{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--violet);font-weight:1000}
+.honey-signup p:last-child{font-size:14px;color:#433d5e}
+@media(max-width:370px){.honey-signup{padding:12px}.honey-signup h3{font-size:20px}.honey-signup p{font-size:14px}}
 .email,.subtle,aside{text-align:center}
 .email{font-size:14px;margin-top:13px}
 .subtle{display:block;font-size:13px;margin-top:13px}
@@ -130,6 +134,7 @@ dialog{padding:16px;border-radius:22px;font-size:15px}.dialog-head{gap:10px}.dia
 <script>(function app(games){
   const $=selector=>document.querySelector(selector);
   const address='szczuchniaczynka@gmail.com';
+  const honeyGroup='https://groups.google.com/g/honey-trail-android';
   const imagePaths={
     game:'M5 6h14l3 11a2 2 0 0 1-3 2l-4-4H9l-4 4a2 2 0 0 1-3-2z M8 9v4 M6 11h4 M15 12h.2 M18 10h.2',
     phone:'M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2 M11 18h2',
@@ -163,19 +168,34 @@ dialog{padding:16px;border-radius:22px;font-size:15px}.dialog-head{gap:10px}.dia
       encodeURIComponent('['+g.title+'] ')+ '&body='+encodeURIComponent(g.title+' · Android · beta 1\n\n'+t(
         'Wersja Androida i model telefonu (opcjonalnie)\n\nJak powtórzyć błąd\n1. \n2. \n\nCo się stało?\n\nCo powinno było się stać?\n\nJak często to się zdarza?\n\n<!-- To zgłoszenie będzie publiczne. Nie podawaj swoich danych, identyfikatorów ani informacji o zakupach. -->',
         'Android version and phone model (optional)\n\nSteps to reproduce\n1. \n2. \n\nWhat happened?\n\nWhat did you expect?\n\nHow often does this happen?\n\n<!-- This issue will be public. Omit personal information, identifiers and purchase details. -->'));
+    const honey=g.id==='honey';
+    const groupInfo=honey?
+      '<section class="conditions honey-signup"><h3>'+t('Bezpłatny test Honey Trail','Free Honey Trail playtest')+'</h3>'+
+      '<p><b>'+t('18+ · Android 8 lub nowszy','18+ · Android 8 or later')+'</b></p>'+
+      '<p>'+t('Do grupy możesz dołączyć już teraz. Użyj tego samego konta co w Google Play. Lista członków jest prywatna.',
+      'Join the group using the Google account you use for Google Play. The member list is private.')+'</p>'+
+      '<a class="primary join-group" href="'+honeyGroup+'" rel="noopener noreferrer" target="_blank">'+icon('next')+t('Dołącz do grupy','Join the group')+'</a>'+
+      '<p>'+t('Gdy w grupie pojawi się link, zapisz się osobno w Google Play. Prosimy o co najmniej <b>14 kolejnych dni</b> udziału od zapisu w Play. Samo członkostwo w grupie nie uruchamia licznika.',
+      'When the link is posted in the group, opt in separately on Google Play. Please stay enrolled for at least <b>14 consecutive days</b> from then. Joining the group alone does not start the count.')+'</p>'+
+      '<p>'+t('Zagraj kilka razy i podziel się uwagami. Udział jest dobrowolny i bez wynagrodzenia. Bez opłat, zakupów i obowiązku oceniania. Możesz opuścić grupę lub test w każdej chwili.',
+      'Play a few times and tell us what you think. Testing is voluntary and unpaid. No fees, purchases or ratings are required. You can leave the group or the test at any time.')+'</p></section>'+
+      '<p class="privacy-note">'+t('Wolisz e-mail? Sprawdź szkic przed wysłaniem. Wystarczy zgłoszenie jednym sposobem. Adres służy wyłącznie do kontaktu w sprawie testu.',
+      'Prefer email? Review the draft before sending. You only need one way to express interest. Your email address is used only to contact you about the test.')+'</p>'+
+      '<a class="request alt-request" href="'+safe(link)+'">'+icon('mail')+t('Zgłoś się e-mailem','Request by email')+'</a>':'';
     dialog.innerHTML='<header class="dialog-head">'+img(g)+'<div><small>'+safe(tr(labels[g.group]))+'</small><h2 id="modal-title">'+safe(g.title)+'</h2></div>'+
       '<button class="close" autofocus aria-label="'+t('Zamknij','Close')+'">'+icon('close')+'</button></header>'+
       '<p class="how">'+safe(tr(g.how))+'</p>'+
       (g.id==='honey'?'<a class="preview-link" href="../honey-preview/?lang='+t('pl','en')+'">'+icon('play')+t('Zagraj w 3 plansze w przeglądarce','Play 3 boards in your browser')+'</a>':'')+
+      groupInfo+
       (g.apk?'<aside><a class="download" href="https://github.com/szczuchniaczynka/puffin-pocket/releases/download/android-beta-1/'+g.id+'.apk">'+icon('save')+t('Pobierz bezpłatny APK','Download free APK')+'</a><p>'+t('Instalacja APK poza Google Play nie zapisuje Cię do testu.', 'Installing an APK outside Google Play does not enroll you in the test.')+'</p>'+
       '<details><summary>'+t('Zgłoś błąd gry','Report a bug')+'</summary><p>'+t('Zgłoszenie na GitHubie będzie publiczne. Pomiń swoje dane osobowe i informacje o płatnościach. Sprawy prywatne kieruj na adres e-mail poniżej.','GitHub issues are public. Leave out personal and payment information. For private matters use the email below.')+'</p><a class="report" rel="noreferrer" target="_blank" href="'+safe(report)+'">'+t('Otwórz formularz na GitHubie','Open form on GitHub')+'</a></details></aside>':'')+
-      '<section class="conditions"><h3>'+t('Test przez Google Play','Testing on Google Play')+'</h3>'+
+      (honey?'':'<section class="conditions"><h3>'+t('Test przez Google Play','Testing on Google Play')+'</h3>'+
       '<p>'+t('Udział jest dobrowolny i bez wynagrodzenia. Szukamy osób, które mają ukończone 18 lat i telefon z Androidem.', 'This is an unpaid volunteer test for adults aged 18 or older with an Android phone.')+'</p>'+
       '<p>'+t('Po zaproszeniu pozostań w teście przez co najmniej 14 kolejnych dni. Zagraj kilka razy i napisz, co działa dobrze, co sprawia trudność i jakie błędy udało Ci się zauważyć.',
       'If invited, stay enrolled for at least 14 consecutive days. Play several times and tell us what works, where you get stuck and what bugs you notice.')+'</p></section>'+
       '<p class="privacy-note">'+t('Przycisk otwiera wiadomość z prośbą o udział i zgodą na kontakt e-mailowy w sprawie testu. Sprawdź treść przed wysłaniem. Zgłoszenie nie gwarantuje zaproszenia. Dane zgłoszeń nie są publikowane.',
       'The button opens a draft with your request and consent to email contact about the test. Review it before sending. A request does not guarantee an invitation. Your details are not published.')+'</p>'+
-      '<a class="primary request" href="'+safe(link)+'">'+icon('mail')+t('Przygotuj zgłoszenie','Open email draft')+'</a>'+
+      '<a class="primary request" href="'+safe(link)+'">'+icon('mail')+t('Przygotuj zgłoszenie','Open email draft')+'</a>')+
       '<p class="email">'+address+'</p>'+
       '<a class="subtle" href="../privacy.html">'+t('Polityka prywatności','Privacy policy')+'</a>';
     $('.close').onclick=()=>dialog.close();
@@ -227,12 +247,12 @@ dialog{padding:16px;border-radius:22px;font-size:15px}.dialog-head{gap:10px}.dia
       '<div id="grid"></div><div id="none" hidden><p>'+t('Nie ma takiej gry w tej kategorii.','No matching game in this category.')+'</p><button class="primary">'+t('Pokaż wszystkie gry','Show all games')+'</button></div></section>'+
       '<section class="about"><h2>'+t('Jak wygląda test?','How does testing work?')+'</h2><ol>'+
       (en?[
-        ['Send a request','Pick a game and review the draft in your email app. Send it if you agree to be contacted about the test.'],
-        ['Wait for an invitation','We’ll contact selected volunteers by email. A request alone does not enroll you. Joining is voluntary and unpaid.'],
+        ['Choose a game','For Honey Trail, join the Google Group or request an invitation by email. For other games, review and send the email draft.'],
+        ['Opt in on Google Play','Look for the test link in the group or in your email. Once available, use it to enroll separately. Participation is voluntary and unpaid.'],
         ['Play and share feedback','Stay enrolled on Google Play for at least 14 consecutive days. Play several times, then email us your impressions and any bugs.']
       ]:[
-        ['Wyślij zgłoszenie','Wybierz grę i przeczytaj wiadomość w swojej poczcie. Wyślij ją, jeśli zgadzasz się na kontakt w sprawie testu.'],
-        ['Poczekaj na zaproszenie','Odezwiemy się e-mailem do wybranych osób. Samo zgłoszenie nie oznacza zapisu. Udział jest dobrowolny i bez wynagrodzenia.'],
+        ['Wybierz grę','W przypadku Honey Trail dołącz do grupy Google lub zgłoś się e-mailem. W pozostałych grach sprawdź i wyślij szkic wiadomości.'],
+        ['Zapisz się w Google Play','Gdy link do testu pojawi się w grupie lub w e-mailu, skorzystaj z niego, by zapisać się osobno. Udział jest dobrowolny i bez wynagrodzenia.'],
         ['Zagraj i podziel się uwagami','Pozostań w teście Google Play przez co najmniej 14 kolejnych dni. Zagraj kilka razy i opisz w e-mailu swoje wrażenia oraz zauważone błędy.']
       ]).map(([h,p],i)=>'<li><b>'+(i+1)+'</b><h3>'+h+'</h3><p>'+p+'</p></li>').join('')+
       '</ol></section></main>'+
